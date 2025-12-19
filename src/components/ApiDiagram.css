@@ -1,0 +1,171 @@
+.api-diagram {
+  width: 100%;
+  overflow-x: auto;
+  padding: 20px 0;
+}
+
+.diagram-flow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: min-content;
+  padding: 20px;
+}
+
+.api-box {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 280px;
+  max-width: 280px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  overflow: hidden;
+}
+
+.api-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border-color: #3498db;
+}
+
+.api-box.inactive {
+  opacity: 0.6;
+  filter: grayscale(0.3);
+}
+
+.api-box-header {
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-weight: 600;
+}
+
+.method-icon {
+  font-size: 1.2rem;
+}
+
+.method-badge {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.api-box-content {
+  padding: 15px;
+}
+
+.api-box-content h3 {
+  color: #2c3e50;
+  font-size: 1.1rem;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+  word-wrap: break-word;
+}
+
+.api-description {
+  color: #7f8c8d;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0 0 15px 0;
+  min-height: 40px;
+}
+
+.api-stats {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #ecf0f1;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: #34495e;
+}
+
+.stat-icon {
+  font-size: 1rem;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+.status-indicator.active {
+  background-color: #d5f4e6;
+  color: #27ae60;
+}
+
+.status-indicator.inactive {
+  background-color: #fadbd8;
+  color: #e74c3c;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-indicator.active .status-dot {
+  background-color: #27ae60;
+  box-shadow: 0 0 8px rgba(39, 174, 96, 0.5);
+}
+
+.status-indicator.inactive .status-dot {
+  background-color: #e74c3c;
+}
+
+.flow-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+}
+
+.arrow-line {
+  width: 30px;
+  height: 2px;
+  background-color: #bdc3c7;
+}
+
+.arrow-head {
+  font-size: 1.5rem;
+  color: #3498db;
+  margin-top: -5px;
+}
+
+.api-diagram::-webkit-scrollbar {
+  height: 8px;
+}
+
+.api-diagram::-webkit-scrollbar-track {
+  background: #ecf0f1;
+  border-radius: 4px;
+}
+
+.api-diagram::-webkit-scrollbar-thumb {
+  background: #bdc3c7;
+  border-radius: 4px;
+}
+
+.api-diagram::-webkit-scrollbar-thumb:hover {
+  background: #95a5a6;
+}

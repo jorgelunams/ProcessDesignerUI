@@ -1,0 +1,278 @@
+{
+  "configuration": {
+    "apim_base_url": "https://telefonicaapimgt.azure-api.net",
+    "apim_subscription_key": "8d7b89290b7b46a6b5ccd4cceff11993",
+    "apim_timeout": 15.0,
+    "authentication": {
+      "type": "subscription-key",
+      "header_name": "Ocp-Apim-Subscription-Key"
+    },
+    "python_code_generation": {
+      "instructions": "When generating Python code for these APIs, always include the APIM base URL and subscription key from the configuration. Use httpx for async requests or requests for sync. Include proper error handling and timeout configuration."
+    }
+  },
+  "apis": [
+    {
+      "name": "login_partner",
+      "description": "Logs in a partner and retrieves access and refresh tokens.",
+      "httpMethod": "POST",
+      "endpoint": "https://apix.movistar.cl/oauth2/login-partner/loginCajetin",
+      "active": true,
+      "sampleCurl": "curl --location 'https://apix.movistar.cl/oauth2/login-partner/loginCajetin?apikey=360e2f1f-981c-409d-ac89-bf4320613de1' --header 'accept: application/json' --header 'Content-Type: application/x-www-form-urlencoded' --data-urlencode 'client_secret=1127bc2c-8770-4d4b-8f1b-91ad8a67a035' --data-urlencode 'client_id=4e1c323e-c646-42cd-98c1-f6a01b7c8667' --data-urlencode 'redirect_uri=https://myloginOauth.net/auth-code' --data-urlencode 'grant_type=authorization_code'",
+      "inputs": [
+        {
+          "name": "client_secret",
+          "type": "string",
+          "description": "Secret key for the client application.",
+          "required": true,
+          "sampleValue": "1127bc2c-8770-4d4b-8f1b-91ad8a67a035"
+        },
+        {
+          "name": "client_id",
+          "type": "string",
+          "description": "Identifier for the client application.",
+          "required": true,
+          "sampleValue": "4e1c323e-c646-42cd-98c1-f6a01b7c8667"
+        },
+        {
+          "name": "redirect_uri",
+          "type": "string",
+          "description": "URI to redirect after login.",
+          "required": true,
+          "sampleValue": "https://myloginOauth.net/auth-code"
+        },
+        {
+          "name": "grant_type",
+          "type": "string",
+          "description": "Type of grant being requested.",
+          "required": true,
+          "sampleValue": "authorization_code"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "access_token",
+          "type": "string",
+          "description": "Token used for authentication in subsequent requests.",
+          "sampleValue": "fptBjZh09QmCg7qnOVDXHHQVYSsRh7wAgG9tzk7l2Pv9DTNlMtx9cr"
+        },
+        {
+          "name": "refresh_token",
+          "type": "string",
+          "description": "Token used to obtain a new access token.",
+          "sampleValue": "Uhx3SFJCadRwP51s7PFfwO17TdSCQhZA4GmUfsbm9YKmDO"
+        },
+        {
+          "name": "expires_in",
+          "type": "int",
+          "description": "Time in seconds until the access token expires.",
+          "sampleValue": "3600"
+        },
+        {
+          "name": "token_type",
+          "type": "string",
+          "description": "Type of the token returned.",
+          "sampleValue": "BearerToken"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "description": "Scope of access granted.",
+          "sampleValue": "Telefonica"
+        },
+        {
+          "name": "developer_app",
+          "type": "string",
+          "description": "Information about the developer application.",
+          "sampleValue": ""
+        }
+      ],
+      "notes": null
+    },
+    {
+      "name": "deuda_fija",
+      "description": "Retrieves documents to pay for a customer.",
+      "httpMethod": "GET",
+      "endpoint": "https://apix.movistar.cl/paymentManagement/V3/documentsToPay",
+      "active": true,
+      "sampleCurl": "curl 'https://apix.movistar.cl/paymentManagement/V3/documentsToPay?customerIdentification=1-1&type=idserviceportal&document=12820886011' -H 'Accept: application/json' -H 'Authorization: Bearer AgTiwiEoTSxdPTdic163evZQoLhvap1WUzd3unT87ypBBadRbmzf6N'",
+      "inputs": [
+        {
+          "name": "customerIdentification",
+          "type": "string",
+          "description": "Identification of the customer.",
+          "required": true,
+          "sampleValue": "1-1"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "description": "Type of identification used.",
+          "required": true,
+          "sampleValue": "idserviceportal"
+        },
+        {
+          "name": "document",
+          "type": "string",
+          "description": "Document ID for payment.",
+          "required": true,
+          "sampleValue": "12820886011"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "status.code",
+          "type": "string",
+          "description": "Status code of the response.",
+          "sampleValue": "0"
+        },
+        {
+          "name": "status.description",
+          "type": "string",
+          "description": "Description of the status.",
+          "sampleValue": "documentos obtenidos correctamente"
+        },
+        {
+          "name": "document.billingCustomer",
+          "type": "string",
+          "description": "Billing customer ID.",
+          "sampleValue": "136508506"
+        },
+        {
+          "name": "document.customerAccountBalance.customerAccountBalanceId",
+          "type": "string",
+          "description": "ID of the customer account balance.",
+          "sampleValue": "136508506"
+        },
+        {
+          "name": "document.customerAccountBalance.paymentItem.paymentToken",
+          "type": "string",
+          "description": "Token for the payment item.",
+          "sampleValue": "MFA2626400|MDP0|IDF11|ACIN|AATR|AASR|ACC414|ASTPNU|MSA0|AAIN|IRP96799671627690823K|APICA|ASIS|ATYP|ADCBE|TIFDocumentoAmdocsFija|CEL12820886011|ACU20250905|ACT136508506|HAS528c3303eb06769e5ae003f71e14cc2579db6887"
+        },
+        {
+          "name": "document.customerAccountBalance.paymentItem.customerPayment.amount.amount",
+          "type": "int",
+          "description": "Total amount due for payment.",
+          "sampleValue": "2626400"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "name": "listado_de_boletas_fija",
+      "description": "Retrieves a list of invoices for a customer.",
+      "httpMethod": "GET",
+      "endpoint": "https://apix.movistar.cl/bill/V2/retriveInvoice",
+      "active": true,
+      "useApimGateway": true,
+      "apimConfig": {
+        "baseUrl": "https://telefonicaapimgt.azure-api.net",
+        "path": "/bill/V2/retriveInvoice",
+        "requiresSubscriptionKey": true,
+        "subscriptionKeyHeader": "Ocp-Apim-Subscription-Key",
+        "timeout": 15.0
+      },
+      "sampleCurl": "curl 'https://telefonicaapimgt.azure-api.net/bill/V2/retriveInvoice/181696144?msisidn=1104002281' -H 'Accept: application/json' -H 'Ocp-Apim-Subscription-Key: 8d7b89290b7b46a6b5ccd4cceff11993'",
+      "pythonExample": "import httpx\nimport os\n\nasync def retrieve_invoices(customer_id: str, msisidn: str):\n    base_url = os.getenv('APIM_BASE_URL', 'https://telefonicaapimgt.azure-api.net')\n    subscription_key = os.getenv('APIM_SUBSCRIPTION_KEY')\n    \n    async with httpx.AsyncClient(base_url=base_url, timeout=15.0) as client:\n        headers = {\n            'Accept': 'application/json',\n            'Ocp-Apim-Subscription-Key': subscription_key\n        }\n        resp = await client.get(\n            f'/bill/V2/retriveInvoice/{customer_id}',\n            headers=headers,\n            params={'msisidn': msisidn}\n        )\n        return resp.json()",
+      "inputs": [
+        {
+          "name": "customerId",
+          "type": "int",
+          "description": "ID of the customer.",
+          "required": true,
+          "sampleValue": "181696144"
+        },
+        {
+          "name": "typeDocument",
+          "type": "string",
+          "description": "Type of document to retrieve.",
+          "required": true,
+          "sampleValue": "bill"
+        },
+        {
+          "name": "msisidn",
+          "type": "string",
+          "description": "Mobile Station International Subscriber Directory Number.",
+          "required": true,
+          "sampleValue": "1104002281"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "implInvoiceLists.billingInvoiceNumber",
+          "type": "string",
+          "description": "Invoice number.",
+          "sampleValue": "414_39_229460116"
+        },
+        {
+          "name": "implInvoiceLists.customerRut",
+          "type": "string",
+          "description": "Customer RUT.",
+          "sampleValue": "171327229"
+        },
+        {
+          "name": "implInvoiceLists.amount",
+          "type": "int",
+          "description": "Total amount of the invoice.",
+          "sampleValue": "22071"
+        },
+        {
+          "name": "implInvoiceLists.invoiceBalance",
+          "type": "int",
+          "description": "Remaining balance of the invoice.",
+          "sampleValue": "26264"
+        },
+        {
+          "name": "implInvoiceLists.downloadLink",
+          "type": "string",
+          "description": "Link to download the invoice.",
+          "sampleValue": "http://tctcchile2511.acepta.com/v01/022BDC407EFB0E91B2A546F792C53264845C396C?k=541476695cdcafd51a16559ec3f99f6e"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "name": "retrieve_invoice_link",
+      "description": "Retrieves a download link for a specific invoice.",
+      "httpMethod": "GET",
+      "endpoint": "https://apix.movistar.cl/bill/V2/retrieveInvoiceLinkV2",
+      "active": true,
+      "useApimGateway": true,
+      "apimConfig": {
+        "baseUrl": "https://telefonicaapimgt.azure-api.net",
+        "path": "/bill/V2/retrieveInvoiceLinkV2",
+        "requiresSubscriptionKey": true,
+        "subscriptionKeyHeader": "Ocp-Apim-Subscription-Key",
+        "timeout": 15.0
+      },
+      "sampleCurl": "curl 'https://telefonicaapimgt.azure-api.net/bill/V2/retrieveInvoiceLinkV2/414_39_229460116?isCyclicInvoice=true' -H 'Accept: application/json' -H 'Ocp-Apim-Subscription-Key: 8d7b89290b7b46a6b5ccd4cceff11993'",
+      "pythonExample": "import httpx\nimport os\n\nasync def retrieve_invoice_link(invoice_number: str, is_cyclic: bool = True):\n    base_url = os.getenv('APIM_BASE_URL', 'https://telefonicaapimgt.azure-api.net')\n    subscription_key = os.getenv('APIM_SUBSCRIPTION_KEY')\n    \n    async with httpx.AsyncClient(base_url=base_url, timeout=15.0) as client:\n        headers = {\n            'Accept': 'application/json',\n            'Ocp-Apim-Subscription-Key': subscription_key\n        }\n        resp = await client.get(\n            f'/bill/V2/retrieveInvoiceLinkV2/{invoice_number}',\n            headers=headers,\n            params={'isCyclicInvoice': str(is_cyclic).lower()}\n        )\n        return resp.json()",
+      "inputs": [
+        {
+          "name": "billingInvoiceNumber",
+          "type": "string",
+          "description": "The invoice number for which to retrieve the download link.",
+          "required": true,
+          "sampleValue": "414_39_229460116"
+        },
+        {
+          "name": "isCyclicInvoice",
+          "type": "boolean",
+          "description": "Indicates if the invoice is cyclic.",
+          "required": true,
+          "sampleValue": "true"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resp",
+          "type": "string",
+          "description": "Download link for the invoice.",
+          "sampleValue": "https://boletas.movistar.cl/FNE_Visualizador/index.xhtml?rjtUwHzptKcf7b4xMJQDHwA4N5ym+suIW1omj1nbL+LfrWh4XiLYnWrBm4gQsWUubGlVpwzjsDc="
+        }
+      ],
+      "notes": null
+    }
+  ]
+}
